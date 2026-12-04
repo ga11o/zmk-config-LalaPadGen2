@@ -45,7 +45,127 @@
             #binding-cells = <0>;
             bindings = <&mo 1>, <&mo 2>;
         };
+
+
+        /* REMAP_LALAPAD_TD_BEGIN */
+        td0: td0 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LS(NUMBER_8)>, <&mc0>, <&kp LS(NUMBER_9)>;
+        };
+
+        td1: td1 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LS(RIGHT_BRACKET)>, <&mc1>, <&kp LS(BACKSLASH)>;
+        };
+
+        td2: td2 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp RIGHT_BRACKET>, <&mc2>, <&kp BACKSLASH>;
+        };
+
+        td3: td3 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LS(COMMA)>, <&mc3>, <&kp LS(PERIOD)>;
+        };
+
+        td4: td4 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LS(NUMBER_7)>, <&kp LS(LEFT_BRACKET)>, <&kp LS(NUMBER_2)>;
+        };
+
+        td5: td5 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp SEMI>, <&none>, <&kp SQT>;
+        };
+
+        td6: td6 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LS(NUMBER_1)>, <&none>, <&kp LS(SLASH)>;
+        };
+
+        td7: td7 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp EQUAL>, <&none>, <&kp LS(EQUAL)>;
+        };
+
+        td8: td8 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LS(NUMBER_6)>, <&kp LS(NUMBER_4)>, <&kp LS(NUMBER_3)>;
+        };
+
+        td9: td9 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp MINUS>, <&none>, <&kp LS(INTERNATIONAL_1)>;
+        };
+
+        td10: td10 {
+            compatible = "zmk,behavior-tap-dance-triple";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp SLASH>, <&kp LS(INTERNATIONAL_3)>, <&kp INTERNATIONAL_1>;
+        };
+        /* REMAP_LALAPAD_TD_END */
     };
+
+
+    macros {
+        mc0: mc0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LS(NUMBER_8)>
+                     , <&macro_tap &kp LS(NUMBER_9)>
+                     , <&macro_tap &kp LEFT>
+                     ;
+        };
+
+        mc1: mc1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LS(RIGHT_BRACKET)>
+                     , <&macro_tap &kp LS(BACKSLASH)>
+                     , <&macro_tap &kp LEFT>
+                     ;
+        };
+
+        mc2: mc2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp RIGHT_BRACKET>
+                     , <&macro_tap &kp BACKSLASH>
+                     , <&macro_tap &kp LEFT>
+                     ;
+        };
+
+        mc3: mc3 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LS(COMMA)>
+                     , <&macro_tap &kp LS(PERIOD)>
+                     , <&macro_tap &kp LEFT>
+                     ;
+        };
+    };
+
 
     combos {
         compatible = "zmk,combos";
@@ -54,7 +174,6 @@
             bindings = <&kp ESCAPE>;
             key-positions = <0 1>;
         };
-
         COMBO_TAB {
             bindings = <&kp TAB>;
             key-positions = <10 11>;
@@ -67,78 +186,84 @@
         DEFAULT_LAYER {
             display-name = "Default";
             bindings = <
-&kp Q           &kp W      &kp E         &kp R      &kp T                            &kp Y          &kp U     &kp I         &kp O       &kp P
-&kp A           &kp S      &kp D         &kp F      &kp G                            &kp H          &kp J     &kp K         &kp L       &kp LANGUAGE_1
-&kp Z           &kp X      &kp C         &kp V      &kp B                            &kp N          &kp M     &kp COMMA     &kp PERIOD  &kp LANGUAGE_2
-&kp LEFT_SHIFT  &kp LCTRL  &kp LEFT_WIN  &mo 1      &lt 3 TAB  &kp SPACE  &kp ENTER  &kp BACKSPACE  &mo 2     &kp LEFT_ALT  &kp ESCAPE  &mo 4
-                &none      &kp RIGHT     &kp DOWN   &kp LEFT   &kp UP     &kp UP     &kp LEFT       &kp DOWN  &kp RIGHT     &none
-&mkp LCLK       &mkp RCLK  &mkp MCLK                                                                          &mkp LCLK     &mkp RCLK   &mkp MCLK
-&mkp MB4        &mkp MB5   &kp LG(TAB)   &kp LG(D)  &kp LCTRL                        &mkp MB4       &mkp MB5  &kp LG(TAB)   &kp LG(D)   &kp LCTRL
+            &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P
+            &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp LANGUAGE_1
+            &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp PERIOD  &kp LANGUAGE_2
+            &kp LEFT_SHIFT  &kp LCTRL  &kp LEFT_WIN  &mo 1  &lt 3 TAB  &kp SPACE  &kp ENTER  &kp BACKSPACE  &mo 2  &kp LEFT_ALT  &kp ESCAPE  &mo 4
+            &none  &kp RIGHT  &kp DOWN  &kp LEFT  &kp UP  &kp UP  &kp LEFT  &kp DOWN  &kp RIGHT  &none
+            &mkp LCLK  &mkp RCLK  &mkp MCLK  &mkp LCLK  &mkp RCLK  &mkp MCLK
+            &mkp MB4  &mkp MB5  &kp LG(TAB)  &kp LG(D)  &kp LCTRL  &mkp MB4  &mkp MB5  &kp LG(TAB)  &kp LG(D)  &kp LCTRL
             >;
         };
+
 
         SYMBOL_LAYER {
             display-name = "symbol_layer";
             bindings = <
-&kp LS(N7)        &kp RBKT           &kp BSLH     &kp LS(RBKT)  &kp LS(BSLH)                  &kp LS(N6)        &kp LS(INTERNATIONAL_3)  &kp INTERNATIONAL_1      &kp FSLH       &kp LS(SQT)
-&kp LS(N2)        &kp LS(COMMA)      &kp LS(DOT)  &kp LS(N8)    &kp LS(N9)                    &kp EQUAL         &kp LS(EQUAL)            &kp LS(INTERNATIONAL_1)  &kp MINUS      &kp LS(SEMI)
-&kp LS(LBKT)      &kp SEMI           &kp SQT      &kp LS(N1)    &kp LS(FSLH)                  &kp LS(N4)        &kp LBKT                 &kp LS(N3)               &kp LS(MINUS)  &kp LS(N5)
-&trans            &trans             &trans       &trans        &trans        &trans  &trans  &kp DEL           &trans                   &trans                   &trans         &trans
-                  &trans             &trans       &trans        &trans        &trans  &trans  &trans            &trans                   &trans                   &trans
-&trans            &trans             &trans                                                                                              &trans                   &trans         &trans
-&kp LC(LG(LEFT))  &kp LC(LG(RIGHT))  &trans       &trans        &trans                        &kp LC(LG(LEFT))  &kp LC(LG(RIGHT))        &trans                   &trans         &trans
+            &kp LG(DOT)  &kp LG(H)  &kp LG(V)  &trans       &trans          &td4  &td1     &td2       &td7    &kp LS(SEMI)
+            &kp INS      &kp HOME   &kp PG_UP  &kp LEFT     &kp RIGHT       &td5  &td0     &td3       &td8    &td9
+            &kp DEL      &kp END    &kp PG_DN  &kp LC(LEFT) &kp LC(RIGHT)   &td6  &kp LBKT &kp LS(N5) &trans  &kp LS(SQT)
+
+            &trans &trans &trans &trans &trans &trans   &trans &kp DEL &trans &trans &kp LS(MINUS) &td10
+
+            &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans
+
+            &trans &trans &trans                &trans &trans &trans
+
+            &kp LC(LG(LEFT)) &kp LC(LG(RIGHT)) &trans &trans &trans   &kp LC(LG(LEFT)) &kp LC(LG(RIGHT)) &trans &trans &trans
             >;
         };
+
 
         NUMBER_LAYER {
             display-name = "number_layer";
             bindings = <
-&kp PRINTSCREEN  &kp F1  &kp F2   &kp F3   &kp F4                   &kp N7        &kp N8        &kp N9        &kp FSLH       &kp LS(SQT)
-&kp SLCK         &kp F5  &kp F6   &kp F7   &kp F8                   &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp MINUS      &kp LS(SEMI)
-&kp PAUSE_BREAK  &kp F9  &kp F10  &kp F11  &kp F12                  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp LS(MINUS)  &kp LS(N5)
-&trans           &trans  &trans   &trans   &trans   &trans  &trans  &trans        &trans        &kp N0        &kp DOT        &trans
-                 &trans  &trans   &trans   &trans   &trans  &trans  &trans        &trans        &trans        &trans
-&trans           &trans  &trans                                                                 &trans        &trans         &trans
-&trans           &trans  &trans   &trans   &trans                   &trans        &trans        &trans        &trans         &trans
+            &kp PRINTSCREEN  &kp F1  &kp F2  &kp F3  &kp F4  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp FSLH  &kp LS(SQT)
+            &kp SLCK  &kp F5  &kp F6  &kp F7  &kp F8  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp MINUS  &kp LS(SEMI)
+            &kp PAUSE_BREAK  &kp F9  &kp F10  &kp F11  &kp F12  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp LS(MINUS)  &kp LS(N5)
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp KP_NUMBER_0  &kp DOT  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         NAVIGATION_LAYER {
             display-name = "navigation_layer";
             bindings = <
-&kp PG_UP      &kp LC(LEFT)  &kp UP    &kp LC(RIGHT)      &kp HOME                  &kp LC(S)  &kp LC(F)  &trans     &trans        &trans
-&kp PAGE_DOWN  &kp LEFT      &kp DOWN  &kp RIGHT          &kp END                   &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(FSLH)  &trans
-&trans         &kp LC(DEL)   &none     &kp LC(BACKSPACE)  &trans                    &kp LC(A)  &kp LC(Z)  &kp LC(Y)  &trans        &trans
-&trans         &trans        &trans    &trans             &trans    &trans  &trans  &trans     &trans     &trans     &trans        &trans
-               &trans        &trans    &trans             &trans    &trans  &trans  &trans     &trans     &trans     &trans
-&trans         &trans        &trans                                                                       &trans     &trans        &trans
-&trans         &trans        &trans    &trans             &trans                    &trans     &trans     &trans     &trans        &trans
+            &kp PG_UP  &kp LC(LEFT)  &kp UP  &kp LC(RIGHT)  &kp HOME  &kp LC(S)  &kp LC(F)  &trans  &trans  &trans
+            &kp PAGE_DOWN  &kp LEFT  &kp DOWN  &kp RIGHT  &kp END  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(FSLH)  &trans
+            &trans  &kp LC(DEL)  &none  &kp LC(BACKSPACE)  &trans  &kp LC(A)  &kp LC(Z)  &kp LC(Y)  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         UTILITY_LAYER {
             display-name = "utility_layer";
             bindings = <
-&trans  &trans  &trans  &trans  &trans                  &out OUT_TOG    &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3
-&trans  &trans  &trans  &trans  &trans                  &sys_reset      &bootloader     &bt BT_CLR      &bt BT_CLR_ALL  &trans
-&trans  &trans  &trans  &trans  &trans                  &zip_dyn_scale ZDS_XY ZDS_INC &zip_dyn_scale ZDS_XY ZDS_DEC &zip_dyn_scale ZDS_SC ZDS_INC &zip_dyn_scale ZDS_SC ZDS_DEC &zip_dyn_scale ZDS_ALL ZDS_RST
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans          &trans          &trans          &trans
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans          &trans          &trans
-&trans  &trans  &trans                                                                  &trans          &trans          &trans
-&trans  &trans  &trans  &trans  &trans                  &trans          &trans          &trans          &trans          &trans
+            &trans  &trans  &trans  &trans  &trans  &out OUT_TOG  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3
+            &trans  &trans  &trans  &trans  &trans  &sys_reset  &bootloader  &bt BT_CLR  &bt BT_CLR_ALL  &trans
+            &trans  &trans  &trans  &trans  &trans  &zip_dyn_scale ZDS_XY ZDS_INC  &zip_dyn_scale ZDS_XY ZDS_DEC  &zip_dyn_scale ZDS_SC ZDS_INC  &zip_dyn_scale ZDS_SC ZDS_DEC  &zip_dyn_scale ZDS_ALL ZDS_RST
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         SYSTEM_LAYER {
             display-name = "system_layer";
             bindings = <
-&none  &none  &none  &none  &none                &none  &none  &none  &none  &none
-&none  &none  &none  &none  &none                &none  &none  &none  &none  &none
-&none  &none  &none  &none  &none                &none  &none  &none  &none  &none
-&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-       &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-&none  &none  &none                                          &none  &none  &none
-&none  &none  &none  &none  &none                &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none
+            &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
             >;
         };
     };
