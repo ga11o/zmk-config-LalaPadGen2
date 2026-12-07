@@ -22,8 +22,6 @@
 / {
     behaviors {
 
-        /* Trackpad settings */
-
         zip_dyn_scale: zip_dyn_scale {
             compatible = "zmk,behavior-zip-dynamic-scale";
             #binding-cells = <2>;
@@ -53,6 +51,20 @@
 
         /* Mod-Morph: JIS symbols */
 
+        mm_comma: mm_comma {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp COMMA>, <&kp LS(N1)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+
+        mm_period: mm_period {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp PERIOD>, <&kp LS(FSLH)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+
         mm_semi: mm_semi {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
@@ -60,24 +72,10 @@
             mods = <(MOD_LSFT | MOD_RSFT)>;
         };
 
-        mm_excl: mm_excl {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp LS(N1)>, <&kp LS(FSLH)>;
-            mods = <(MOD_LSFT | MOD_RSFT)>;
-        };
-
         mm_caret: mm_caret {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp EQUAL>, <&kp LS(EQUAL)>;
-            mods = <(MOD_LSFT | MOD_RSFT)>;
-        };
-
-        mm_amp: mm_amp {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp LS(N6)>, <&kp LS(N3)>;
             mods = <(MOD_LSFT | MOD_RSFT)>;
         };
 
@@ -144,7 +142,7 @@
 
     macros {
 
-        /* MC0: Parenthesis */
+        /* Parenthesis */
 
         mc0: mc0 {
             compatible = "zmk,behavior-macro";
@@ -154,7 +152,7 @@
                      , <&macro_tap &kp LEFT>;
         };
 
-        /* MC1: Brace */
+        /* Brace */
 
         mc1: mc1 {
             compatible = "zmk,behavior-macro";
@@ -164,7 +162,7 @@
                      , <&macro_tap &kp LEFT>;
         };
 
-        /* MC2: Bracket */
+        /* Bracket */
 
         mc2: mc2 {
             compatible = "zmk,behavior-macro";
@@ -174,7 +172,7 @@
                      , <&macro_tap &kp LEFT>;
         };
 
-        /* MC3: Angle bracket */
+        /* Angle bracket */
 
         mc3: mc3 {
             compatible = "zmk,behavior-macro";
@@ -183,8 +181,6 @@
                      , <&macro_tap &kp LS(PERIOD)>
                      , <&macro_tap &kp LEFT>;
         };
-
-        /* General editing macros */
 
         /* Select current line */
 
@@ -246,7 +242,7 @@
             bindings = <&macro_tap &kp LS(END) &kp DEL>;
         };
 
-        /* Duplicate line above without sending ENTER */
+        /* Duplicate line above */
 
         mc_duplicate_up: mc_duplicate_up {
             compatible = "zmk,behavior-macro";
@@ -262,7 +258,7 @@
                         &kp LC(V)>;
         };
 
-        /* Duplicate line below without sending ENTER */
+        /* Duplicate line below */
 
         mc_duplicate_down: mc_duplicate_down {
             compatible = "zmk,behavior-macro";
@@ -337,41 +333,48 @@
         DEFAULT_LAYER {
             display-name = "Default";
             bindings = <
-&kp Q          &kp W     &kp E        &kp R     &kp T                      &kp Y         &kp U    &kp I        &kp O      &kp P
-&kp A          &kp S     &kp D        &kp F     &kp G                      &kp H         &kp J    &kp K        &kp L      &kp LANGUAGE_1
-&kp Z          &kp X     &kp C        &kp V     &kp B                      &kp N         &kp M    &kp COMMA    &kp PERIOD &kp LANGUAGE_2
+&kp Q          &kp W     &kp E        &kp R     &kp T        &kp Y         &kp U    &kp I       &kp O       &kp P
+&kp A          &kp S     &kp D        &kp F     &kp G        &kp H         &kp J    &kp K       &kp L       &kp LANGUAGE_1
+&kp Z          &kp X     &kp C        &kp V     &kp B        &kp N         &kp M    &mm_comma   &mm_period  &kp LANGUAGE_2
 
-&kp LEFT_SHIFT &kp LCTRL &kp LEFT_WIN &mo 1    &lt 3 TAB &kp SPACE &kp ENTER &kp BACKSPACE &mo 2 &kp LEFT_ALT &kp ESCAPE &mo 4
+&kp LEFT_SHIFT &kp LCTRL &kp LEFT_WIN &mo 1 &lt 3 TAB &kp SPACE
+&kp ENTER &kp BACKSPACE &mo 2 &kp LEFT_ALT &kp ESCAPE &mo 4
 
-               &none     &kp RIGHT    &kp DOWN &kp LEFT &kp UP    &kp UP    &kp LEFT      &kp DOWN &kp RIGHT   &none
+&none &kp RIGHT &kp DOWN &kp LEFT &kp UP
+&kp UP &kp LEFT &kp DOWN &kp RIGHT &none
 
-&mkp LCLK      &mkp RCLK &mkp MCLK                                                           &mkp LCLK &mkp RCLK &mkp MCLK
+&mkp LCLK &mkp RCLK &mkp MCLK
+&mkp LCLK &mkp RCLK &mkp MCLK
 
-&mkp MB4       &mkp MB5  &kp LG(TAB)  &kp LG(D) &kp LCTRL                  &mkp MB4 &mkp MB5 &kp LG(TAB) &kp LG(D) &kp LCTRL
+&mkp MB4 &mkp MB5 &kp LG(TAB) &kp LG(D) &kp LCTRL
+&mkp MB4 &mkp MB5 &kp LG(TAB) &kp LG(D) &kp LCTRL
             >;
         };
 
-        /* Layer 1: Symbol and Navigation */
+        /* Layer 1: Symbol */
 
         SYMBOL_LAYER {
             display-name = "symbol_layer";
             bindings = <
-&kp LG(DOT) &kp LG(H) &kp LG(V)  &trans       &trans          &td4      &td1     &td2        &mm_caret &kp LS(SEMI)
-&kp INS     &kp HOME  &kp PG_UP  &kp LEFT     &kp RIGHT       &mm_semi  &td0     &td3        &mm_amp   &mm_minus
-&kp DEL     &kp END   &kp PG_DN  &kp LC(LEFT) &kp LC(RIGHT)   &mm_excl  &kp LBKT &mm_percent &trans    &kp LS(SQT)
+&kp LG(DOT) &kp LG(H) &kp LG(V)  &trans       &trans          &td4      &td1       &td2       &mm_caret   &kp LS(SEMI)
+&kp INS     &kp HOME  &kp PG_UP  &kp LEFT     &kp RIGHT       &mm_semi  &td0       &td3       &mm_percent &mm_minus
+&kp DEL     &kp END   &kp PG_DN  &kp LC(LEFT) &kp LC(RIGHT)    &kp LBKT  &kp LS(N6) &kp LS(N3) &trans      &kp LS(SQT)
 
-&trans &trans &trans &trans &trans &trans    &trans &kp DEL &trans &trans &kp LS(MINUS) &td10
+&trans &trans &trans &trans &trans &trans
+&trans &kp DEL &trans &trans &kp LS(MINUS) &td10
 
-&trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
 
-&trans &trans &trans                         &trans &trans &trans
+&trans &trans &trans
+&trans &trans &trans
 
 &kp LC(LG(LEFT)) &kp LC(LG(RIGHT)) &trans &trans &trans
 &kp LC(LG(LEFT)) &kp LC(LG(RIGHT)) &trans &trans &trans
             >;
         };
 
-        /* Layer 2: Number and Function Keys */
+        /* Layer 2: Number */
 
         NUMBER_LAYER {
             display-name = "number_layer";
@@ -380,32 +383,40 @@
 &kp SLCK        &kp F5 &kp F6  &kp F7  &kp F8       &none &kp N4 &kp N5 &kp N6 &kp MINUS
 &kp PAUSE_BREAK &kp F9 &kp F10 &kp F11 &kp F12      &none &kp N1 &kp N2 &kp N3 &kp LS(SQT)
 
-&trans &trans &trans &trans &trans &trans    &trans &kp DEL &trans &kp N0 &kp LS(MINUS) &kp FSLH
+&trans &trans &trans &trans &trans &trans
+&trans &kp DEL &trans &kp N0 &kp LS(MINUS) &kp FSLH
 
-&trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
 
-&trans &trans &trans                         &trans &trans &trans
+&trans &trans &trans
+&trans &trans &trans
 
-&trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
             >;
         };
 
-        /* Layer 3: Shortcut and General Editing */
+        /* Layer 3: Shortcut */
 
         SHORTCUT_LAYER {
             display-name = "shortcut_layer";
             bindings = <
-&kp LC(T)       &kp LC(W)     &kp LC(LS(T)) &kp LG(E)      &kp LG(N1)    &mc_line_copy    &mc_line_cut  &mc_line_select &mc_delete_home &mc_delete_end
-&kp LC(LS(P))   &kp LC(PG_UP) &kp LC(PG_DN) &kp LG(I)      &kp LG(N2)    &mc_duplicate_up &mc_move_up   &mc_word_select &kp LC(BSPC)    &kp LC(DEL)
-&kp LC(F5)      &kp LA(LEFT)  &kp LA(RIGHT) &kp LC(LS(ESC)) &kp LG(N3)   &mc_duplicate_down &mc_move_down &kp LC(LS(V)) &kp LC(HOME)    &kp LC(END)
+&kp LC(T)     &kp LC(W)     &kp LC(LS(T)) &kp LG(E)       &kp LG(N1)    &mc_line_copy      &mc_line_cut  &mc_line_select &mc_delete_home &mc_delete_end
+&kp LC(LS(P)) &kp LC(PG_UP) &kp LC(PG_DN) &kp LG(I)       &kp LG(N2)    &mc_duplicate_up   &mc_move_up   &mc_word_select &kp LC(BSPC)    &kp LC(DEL)
+&kp LC(F5)    &kp LA(LEFT)  &kp LA(RIGHT) &kp LC(LS(ESC)) &kp LG(N3)    &mc_duplicate_down &mc_move_down &kp LC(LS(V))  &kp LC(HOME)    &kp LC(END)
 
-&trans &trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans
 
-&trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
 
-&trans &trans &trans                         &trans &trans &trans
+&trans &trans &trans
+&trans &trans &trans
 
-&trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
             >;
         };
 
@@ -414,21 +425,25 @@
         UTILITY_LAYER {
             display-name = "utility_layer";
             bindings = <
-&out OUT_TOG                 &bt BT_SEL 0                 &bt BT_SEL 1                 &bt BT_SEL 2                 &bt BT_SEL 3                 &kp C_VOL_DN &kp C_MUTE &kp C_VOL_UP &none      &none
-&none                        &none                        &none                        &none                        &none                        &kp C_PREV   &kp C_PP   &kp C_NEXT   &none      &none
-&zip_dyn_scale ZDS_XY ZDS_INC &zip_dyn_scale ZDS_XY ZDS_DEC &zip_dyn_scale ZDS_SC ZDS_INC &zip_dyn_scale ZDS_SC ZDS_DEC &zip_dyn_scale ZDS_ALL ZDS_RST &kp LG(ESC) &kp LG(H) &kp LG(TAB) &kp LG(N) &kp LA(TAB)
+&out OUT_TOG                 &bt BT_SEL 0                 &bt BT_SEL 1                 &bt BT_SEL 2                 &bt BT_SEL 3                  &kp C_VOL_DN &kp C_MUTE &kp C_VOL_UP &none      &none
+&none                        &none                        &none                        &none                        &none                         &kp C_PREV   &kp C_PP   &kp C_NEXT   &none      &none
+&zip_dyn_scale ZDS_XY ZDS_INC &zip_dyn_scale ZDS_XY ZDS_DEC &zip_dyn_scale ZDS_SC ZDS_INC &zip_dyn_scale ZDS_SC ZDS_DEC &zip_dyn_scale ZDS_ALL ZDS_RST &kp LG(ESC)  &kp LG(H)  &kp LG(TAB)  &kp LG(N) &kp LA(TAB)
 
-&trans &trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans
 
-&trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
 
-&trans &trans &trans                         &trans &trans &trans
+&trans &trans &trans
+&trans &trans &trans
 
-&trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans
             >;
         };
 
-        /* Layer 5: Protected System Controls */
+        /* Layer 5: System */
 
         SYSTEM_LAYER {
             display-name = "system_layer";
@@ -437,13 +452,17 @@
 &none &none &none &none &none       &bt BT_CLR  &bt BT_CLR_ALL &none &none &none
 &none &none &none &none &none       &none       &none          &none &none &none
 
-&none &none &none &none &none &none    &none &none &none &none &none &none
+&none &none &none &none &none &none
+&none &none &none &none &none &none
 
-&none &none &none &none &none          &none &none &none &none &none
+&none &none &none &none &none
+&none &none &none &none &none
 
-&none &none &none                      &none &none &none
+&none &none &none
+&none &none &none
 
-&none &none &none &none &none          &none &none &none &none &none
+&none &none &none &none &none
+&none &none &none &none &none
             >;
         };
     };
